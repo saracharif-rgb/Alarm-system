@@ -1,0 +1,27 @@
+const int laserPin = 13;    // Pin connected to laser module
+const int ldrPin = A0;      // Pin connected to LDR (analog input)
+const int buzzerPin = 8;    // Pin connected to buzzer
+int threshold = 1000;       // Adjust this value based on your testing
+
+void setup() {
+    pinMode(laserPin, OUTPUT);     // Set laser pin as output
+    pinMode(buzzerPin, OUTPUT);    // Set buzzer pin as output
+    digitalWrite(laserPin, HIGH);  // Turn on laser from the beginning
+    Serial.begin(9600);            // Initialize serial communication for debugging
+}
+
+void loop() {
+    int lightValue = analogRead(ldrPin);  // Read light level from LDR (0-1023)
+
+    // Debug: display LDR value in Serial Monitor
+    Serial.println(lightValue);
+
+    // Check if light level is below threshold (laser beam interrupted)
+    if (lightValue < threshold) {
+        digitalWrite(buzzerPin, HIGH);    // Activate alarm (buzzer ON)
+    } else {
+        digitalWrite(buzzerPin, LOW);     // Deactivate alarm (buzzer OFF)
+    }
+
+    delay(100);  // Short delay for stability
+}
